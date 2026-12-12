@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17324d">
+  <meta name="description" content="Practice Excel, SQL, Python, Power BI, statistics and data analytics quizzes for free.">
+  <title>Data Quiz Hub | Learn. Practice. Improve.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Data Quiz Hub home">
+      <span class="brand-mark">DQ</span>
+      <span>DATA <b>QUIZ HUB</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#categories">Quizzes</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </nav>
+    <div class="account-area">
+      <span id="headerUser" class="header-user"></span>
+      <button id="loginOpen" class="btn btn-outline">Student login</button>
+      <button id="logoutBtn" class="btn btn-outline hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR FREE DATA ANALYTICS PRACTICE PLATFORM</p>
+        <h1>Build your skills.<br><span>Prove what you know.</span></h1>
+        <p class="hero-text">Practice job-ready questions in Excel, SQL, Python, Power BI, Statistics and Data Analytics. Learn at your own pace and track your progress.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#categories">Explore quizzes <span aria-hidden="true">→</span></a>
+          <button id="heroLogin" class="btn btn-light">Student login</button>
+        </div>
+        <div class="hero-note"><span class="online-dot"></span> Free practice · Instant feedback · Beginner friendly</div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>YOUR LEARNING SNAPSHOT</span><span class="panel-icon">✦</span></div>
+        <div class="snapshot-number" id="heroAttempts">0</div>
+        <div class="snapshot-label">quizzes completed on this browser</div>
+        <div class="snapshot-divider"></div>
+        <div class="snapshot-bottom">
+          <div><strong id="heroAverage">0%</strong><span>Average score</span></div>
+          <div><strong id="heroBest">0%</strong><span>Best score</span></div>
+        </div>
+        <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Website features">
+      <div><strong>06</strong><span>Learning categories</span></div>
+      <div><strong>30+</strong><span>Practice questions</span></div>
+      <div><strong>100%</strong><span>Free to practice</span></div>
+      <div><strong>∞</strong><span>Practice again</span></div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">CHOOSE YOUR SUBJECT</p><h2>Explore quiz categories</h2><p class="section-subtitle">Pick a topic and challenge yourself with practical questions.</p></div>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+    <section class="section progress-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">KEEP MOVING FORWARD</p><h2>Your learning progress</h2><p class="section-subtitle">Your quiz history is saved in this browser.</p></div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-main"><span class="progress-icon">▥</span><div><strong id="progressCount">0 quizzes completed</strong><p id="progressMessage">Start your first quiz to see your progress here.</p></div></div>
+        <div class="progress-metrics"><div><strong id="progressAvg">0%</strong><span>Average score</span></div><div><strong id="progressBest">0%</strong><span>Personal best</span></div><div><strong id="progressTime">0 min</strong><span>Time practiced</span></div></div>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="section">
+      <div class="section-heading leaderboard-heading">
+        <div><p class="eyebrow">A LITTLE FRIENDLY COMPETITION</p><h2>Leaderboard</h2><p class="section-subtitle">Top scores recorded in this browser on this device.</p></div>
+        <span class="local-tag">LOCAL DEMO</span>
+      </div>
+      <div class="leaderboard-card">
+        <div class="leaderboard-head"><span>RANK / STUDENT</span><span>QUIZ</span><span>SCORE</span></div>
+        <div id="leaderboardRows"><div class="empty-state">No scores yet. Complete a quiz to appear here.</div></div>
+      </div>
+      <p class="fine-print">This demo leaderboard is stored only in this browser. It is not shared with other students or devices.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">DQ</span><span>DATA <b>QUIZ HUB</b></span></a><span>Learn. Practice. Improve.</span><span>© <span id="year"></span> Data Quiz Hub</span></footer>
+
+  <!-- Student account dialog -->
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close-row"><button class="icon-button" aria-label="Close">×</button></form>
+    <div class="modal-content">
+      <div class="modal-logo">DQ</div>
+      <p class="eyebrow">STUDENT AREA</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="modal-subtitle">Create a local demo profile or sign in on this browser.</p>
+      <div class="auth-tabs"><button id="showLogin" class="auth-tab active">Login</button><button id="showRegister" class="auth-tab">Register</button></div>
+      <form id="authForm">
+        <label for="studentName" id="nameLabel" class="hidden">Your name</label>
+        <input id="studentName" class="field hidden" type="text" maxlength="30" placeholder="Your name">
+        <label for="studentEmail">Email address</label>
+        <input id="studentEmail" class="field" type="email" autocomplete="username" required placeholder="you@example.com">
+        <label for="studentPassword">Password</label>
+        <input id="studentPassword" class="field" type="password" autocomplete="current-password" minlength="4" required placeholder="At least 4 characters">
+        <p id="authError" class="form-error" role="alert"></p>
+        <button id="authSubmit" class="btn btn-primary full-width" type="submit">Login</button>
+      </form>
+      <p class="security-note">Demo only: account details are stored on this device. Do not use a real or reused password.</p>
+    </div>
+  </dialog>
+
+  <!-- Quiz dialog -->
+  <dialog id="quizDialog" class="modal quiz-modal">
+    <div class="quiz-shell">
+      <div class="quiz-top"><div><span class="quiz-kicker" id="quizCategory">SQL</span><h2 id="quizTitle">SQL Basics</h2></div><button id="quizClose" class="icon-button" aria-label="Close quiz">×</button></div>
+      <div class="quiz-meta"><span id="questionCounter">Question 1 of 5</span><span class="timer">◷ <b id="timerText">05:00</b></span></div>
+      <div class="timer-track"><div id="timerBar"></div></div>
+      <div class="question-progress"><div id="questionProgress"></div></div>
+      <div id="questionArea"></div>
+      <div class="quiz-footer"><span id="answerStatus">Choose the best answer.</span><button id="nextQuestion" class="btn btn-primary" disabled>Next question →</button></div>
+    </div>
+  </dialog>
+
+  <!-- Result dialog -->
+  <dialog id="resultDialog" class="modal result-modal">
+    <div class="result-content">
+      <button id="resultClose" class="icon-button result-close" aria-label="Close results">×</button>
+      <div class="result-symbol">✓</div>
+      <p class="eyebrow">QUIZ COMPLETED</p>
+      <h2 id="resultHeading">Great work!</h2>
+      <p id="resultMessage" class="modal-subtitle"></p>
+      <div class="result-score"><strong id="resultScore">0%</strong><span id="resultFraction">0 / 5 correct</span></div>
+      <div id="reviewList" class="review-list"></div>
+      <div class="result-actions"><button id="retryQuiz" class="btn btn-primary">Try again</button><button id="backHome" class="btn btn-light">Back to dashboard</button></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
